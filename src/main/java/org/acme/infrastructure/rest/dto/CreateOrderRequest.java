@@ -1,4 +1,4 @@
-package org.acme.dto;
+package org.acme.infrastructure.rest.dto;
 
 public class CreateOrderRequest {
     private String customerName;
