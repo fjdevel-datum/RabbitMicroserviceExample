@@ -1,0 +1,2 @@
+# Context
+Quarkus application that manages outbound orders. The API will allow you to create an order in a "pending" state via a POST endpoint. A message will be sent to a RabbitMQ queue, and a listener in the same application will process this message to change the order's status to "processed," all connected to an Oracle database.

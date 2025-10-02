@@ -1,0 +1,29 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-xe:slim
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PASSWORD=admin
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    networks:
+      - quarkus-network
+
+  rabbitmq:
+    image: rabbitmq:management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=password
+    networks:
+      - quarkus-network
+
+volumes:
+  oracle-data:
+
+networks:
+  quarkus-network:
+    driver: bridge
