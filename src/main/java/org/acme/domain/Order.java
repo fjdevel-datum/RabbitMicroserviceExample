@@ -1,14 +1,14 @@
-package org.acme.entity;
+package org.acme.domain;
 
+import io.quarkus.hibernate.orm.panache.PanacheEntity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "orders")
-public class Order {
+public class Order extends PanacheEntity {
 
-    @Id
-    @SequenceGenerator(name = "order_seq", sequenceName = "order_sequence", initialValue = 1000, allocationSize = 1)
+    @SequenceGenerator(name = "order_seq", sequenceName = "orders_SEQ", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "order_seq")
     public Long id;
 
